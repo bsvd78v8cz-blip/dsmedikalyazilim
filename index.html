@@ -97,7 +97,8 @@ section{padding:104px 0}
 #bewall-pectus-designer{grid-column:span 7}
 #bewall-app{grid-column:span 5;grid-row:span 2}
 #ds-medi-stat{grid-column:span 7}
-#ds-medi-data{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+#ds-medi-data{grid-column:1/-1}
+#ds-medi-data .copy p{max-width:70ch}
 .product h3{margin:16px 0 14px;font-size:2rem}
 .product .copy p{color:var(--muted);max-width:52ch}
 .product .copy p+p{margin-top:12px}
@@ -289,10 +290,9 @@ footer a{color:var(--muted)}footer a:hover{color:var(--cyan)}
         <div class="copy">
           <span class="mono"><b>04</b> / Hastane yazılımı</span>
           <h3>DS Medi Data</h3>
-          <p>Hastane veri işleme ve toplama programı. Klinik araştırma ve hasta verisini tek yerde toplar ve düzenler. <em class="ph">[Özellikler ve platform eklenecek.]</em></p>
+          <p>Hastane veri işleme ve toplama programı. Klinik araştırma ve hasta verisini tek yerde toplar ve düzenler.</p>
           <a class="more" href="#iletisim">Bilgi isteyin →</a>
         </div>
-        <div class="frame" role="img" aria-label="DS Medi Data ekran görüntüsü için ayrılmış alan"><span><em class="ph">[DS Medi Data ekran görüntüsü]</em></span></div>
       </article>
     </div>
   </div>
@@ -337,7 +337,6 @@ footer a{color:var(--muted)}footer a:hover{color:var(--cyan)}
         <summary><span class="n">01</span>Veri sorumlusu kimdir?</summary>
         <div class="body">
           <p>Bu sitenin ve ürünlerin yayıncısı <strong>DS Medikal Yazılım</strong>'dır. Adres: Sağlık Teknoloji Geliştirme Bölgesi, İstanbul, Türkiye. İletişim: dsmedikalyazilim@gmail.com.</p>
-          <p><em class="ph">[Ticari unvan, MERSİS ve varsa VERBİS sicil bilgisi eklenecek.]</em></p>
           <p><strong>Rol ayrımı:</strong> Hastane veya klinik gibi bir kurum yazılımlarımızı kendi hastalarının verisiyle kullandığında, bu veriler bakımından veri sorumlusu çoğunlukla kurumun kendisidir. Bu durumda DS Medikal Yazılım, verileri kurumun talimatları doğrultusunda işleyen taraf (veri işleyen) olabilir. Rollerin dağılımı ilgili hizmet sözleşmesinde belirlenir.</p>
         </div>
       </details>
@@ -354,7 +353,6 @@ footer a{color:var(--muted)}footer a:hover{color:var(--cyan)}
             <li><strong>DS Medi Data:</strong> hastane tarafından toplanan ve işlenen hasta ve araştırma verileri.</li>
           </ul>
           <p>Sağlık verileri KVKK'nın 6. maddesi kapsamında <strong>özel nitelikli kişisel veri</strong> sayılır ve daha sıkı korunur.</p>
-          <p><em class="ph">[Her ürünün işlediği veri alanları ürün bazında doğrulanıp eklenecek.]</em></p>
         </div>
       </details>
 
@@ -396,7 +394,6 @@ footer a{color:var(--muted)}footer a:hover{color:var(--cyan)}
             <li>yazılımı kullanan kurum (ör. hastane veya klinik), kendi verileri bakımından.</li>
           </ul>
           <p>Yurt dışına aktarım gerekiyorsa KVKK'nın 9. maddesindeki şartlar aranır.</p>
-          <p><em class="ph">[Kullanılan hizmet sağlayıcılar ve verilerin bulunduğu ülke bilgisi eklenecek.]</em></p>
         </div>
       </details>
 
@@ -404,7 +401,6 @@ footer a{color:var(--muted)}footer a:hover{color:var(--cyan)}
         <summary><span class="n">06</span>Veriler ne kadar süre saklanır?</summary>
         <div class="body">
           <p>Kişisel veriler, işlendikleri amaç için gerekli süre ve ilgili mevzuatın öngördüğü süreler boyunca saklanır. Sürenin dolmasının ardından veriler KVKK'nın 7. maddesi uyarınca silinir, yok edilir veya anonim hale getirilir.</p>
-          <p><em class="ph">[Veri kategorilerine göre saklama ve imha süreleri eklenecek.]</em></p>
         </div>
       </details>
 
@@ -413,7 +409,6 @@ footer a{color:var(--muted)}footer a:hover{color:var(--cyan)}
         <div class="body">
           <p>KVKK'nın 12. maddesi uyarınca veri güvenliği için uygun teknik ve idari tedbirlerin alınması gerekir. Amaç; verilerin hukuka aykırı işlenmesini, yetkisiz erişimi, kaybı ve ifşayı önlemektir. Sağlık verileri için Kişisel Verileri Koruma Kurulu'nun ilgili karar ve rehberleri esas alınır.</p>
           <p>Bir veri ihlali yaşanırsa, ihlalin öğrenilmesinden itibaren Kanun'da öngörülen süre içinde Kurul'a ve ilgili kişilere bildirim yapılması gerekir.</p>
-          <p><em class="ph">[Uygulanan teknik tedbirler (ör. şifreleme, erişim yetkilendirme, kayıt tutma) ürün bazında doğrulanıp eklenecek.]</em></p>
         </div>
       </details>
 
@@ -452,7 +447,6 @@ footer a{color:var(--muted)}footer a:hover{color:var(--cyan)}
             <li><a href="https://www.dsmedikalyazilim.com/bewall-pectus-gizlilik">BeWall Pektus Rehberi gizlilik politikası</a></li>
             <li><a href="https://www.dsmedikalyazilim.com/ds-thorax-eras-gizlilik">DS Thorax ERAS gizlilik politikası</a></li>
           </ul>
-          <p><em class="ph">[DS Medi Stat, BEWall Pectus Designer ve DS Medi Data için gizlilik politikaları eklenecek.]</em></p>
         </div>
       </details>
 
