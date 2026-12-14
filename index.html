@@ -29,8 +29,8 @@ a{color:var(--cyan)}
 .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
 .mono{font-family:var(--mono);font-size:.8125rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .mono b{color:var(--cyan);font-weight:500}
-.skip{position:absolute;left:-999px;top:8px;background:var(--cyan);color:var(--ink);padding:8px 16px;border-radius:6px;z-index:50}
-.skip:focus{left:8px}
+.skip{position:absolute;left:8px;top:8px;transform:translateY(-300%);background:var(--cyan);color:var(--ink);padding:8px 16px;border-radius:6px;z-index:50}
+.skip:focus{transform:none}
 :focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:6px}
 
 /* header */
@@ -39,7 +39,7 @@ header{position:sticky;top:0;z-index:30;background:rgba(4,10,18,.72);backdrop-fi
 .brand{display:inline-flex;align-items:center;gap:12px;color:var(--text);text-decoration:none;font:600 1.0625rem var(--display);letter-spacing:-.01em}
 .logo{height:40px;width:auto;background:#fff;border-radius:10px;padding:3px 5px;box-shadow:0 0 24px rgba(61,217,228,.25)}
 nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;align-items:center}
-nav a{color:var(--muted);text-decoration:none;font-size:.9375rem;font-weight:500;transition:color .2s}
+nav a{white-space:nowrap;color:var(--muted);text-decoration:none;font-size:.9375rem;font-weight:500;transition:color .2s}
 nav a:hover{color:var(--cyan)}
 .menu-btn{display:none;min-height:44px;padding:0 18px;background:transparent;color:var(--text);border:1px solid var(--line);border-radius:999px;font:500 .9375rem var(--sans);cursor:pointer}
 
@@ -75,7 +75,7 @@ nav .btn{min-height:42px;padding:0 20px;color:var(--text);font-weight:500}
 @keyframes float{50%{transform:translateY(-8px)}}
 
 /* ticker */
-.ticker{border-block:1px solid var(--line);background:rgba(8,18,29,.7);overflow:hidden}
+.ticker{direction:ltr;border-block:1px solid var(--line);background:rgba(8,18,29,.7);overflow:hidden}
 .ticker-track{display:flex;width:max-content;animation:marquee 38s linear infinite}
 .ticker span{padding:16px 28px;white-space:nowrap}
 .ticker span::before{content:"◆";color:var(--orange);margin-right:28px;font-size:.6rem;vertical-align:middle}
@@ -122,6 +122,25 @@ section{padding:104px 0}
 .frame{border:1px dashed var(--line-strong);border-radius:14px;aspect-ratio:16/9;display:grid;place-items:center;text-align:center;padding:24px;color:var(--muted);font-size:.9375rem;margin:0}
 .ph{border-bottom:2px dashed var(--orange);font-style:normal}
 
+/* language switcher */
+.bar-end{display:flex;align-items:center;gap:10px}
+.lang{position:relative}
+.lang-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;background:transparent;color:var(--text);border:1px solid var(--line);border-radius:999px;font:500 .875rem var(--mono);letter-spacing:.06em;cursor:pointer;transition:border-color .2s,color .2s}
+.lang-btn:hover,.lang-btn[aria-expanded="true"]{border-color:var(--line-strong);color:var(--cyan)}
+#lang-menu{position:absolute;inset-inline-end:0;top:calc(100% + 10px);z-index:40;min-width:168px;margin:0;padding:6px;list-style:none;background:rgba(8,18,29,.98);border:1px solid var(--line-strong);border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.55)}
+#lang-menu[hidden]{display:none}
+#lang-menu button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;padding:0 14px;background:transparent;color:var(--text);border:0;border-radius:10px;font:500 1rem var(--sans);text-align:start;cursor:pointer}
+#lang-menu button:hover{background:rgba(61,217,228,.10)}
+#lang-menu button[aria-current="true"]{color:var(--cyan)}
+#lang-menu button[aria-current="true"]::after{content:"✓"}
+.knote{color:var(--orange);font-size:.9375rem;margin-top:12px}
+.knote[hidden]{display:none}
+[dir="rtl"] *{letter-spacing:0!important}
+[dir="rtl"] .mono{text-transform:none}
+[dir="rtl"] body{font-family:"IBM Plex Sans","Geeza Pro","Segoe UI",Tahoma,system-ui,sans-serif}
+[dir="rtl"] .hero-shot .tilt{transform:rotateY(9deg) rotateX(3deg)}
+[dir="rtl"] .hero-shot:hover .tilt{transform:none}
+
 /* approach */
 .points{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
 .points .card h3{font-size:1.5rem;margin:14px 0 12px}
@@ -149,10 +168,10 @@ section{padding:104px 0}
 .kvkk summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:18px;padding:20px 4px;font:600 1.125rem var(--display)}
 .kvkk summary::-webkit-details-marker{display:none}
 .kvkk summary .n{font:500 .8125rem var(--mono);color:var(--cyan);min-width:28px}
-.kvkk summary::after{content:"+";margin-left:auto;font:500 1.25rem var(--mono);color:var(--muted);transition:transform .25s}
+.kvkk summary::after{content:"+";margin-inline-start:auto;font:500 1.25rem var(--mono);color:var(--muted);transition:transform .25s}
 .kvkk details[open] summary::after{transform:rotate(45deg);color:var(--cyan)}
 .kvkk summary:hover{color:var(--cyan)}
-.kvkk .body{padding:0 4px 26px 50px;color:var(--muted);max-width:78ch}
+.kvkk .body{padding:0 4px 26px 50px;padding-inline:50px 4px;color:var(--muted);max-width:78ch}
 .kvkk .body p+p,.kvkk .body ul+p,.kvkk .body p+ul{margin-top:12px}
 .kvkk .body ul{margin:0;padding-left:20px}
 .kvkk .body li{margin-bottom:6px}
@@ -172,7 +191,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 footer ul{list-style:none;margin:0;padding:0;display:flex;gap:24px;flex-wrap:wrap}
 footer a{color:var(--muted)}footer a:hover{color:var(--cyan)}
 
-@media (max-width:1000px){
+@media (max-width:1180px){
   .menu-btn{display:inline-flex;align-items:center}
   nav ul{display:none;position:absolute;left:0;right:0;top:68px;background:rgba(4,10,18,.97);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0;padding:8px 24px 18px}
   nav ul.open{display:flex}
@@ -192,6 +211,14 @@ footer a{color:var(--muted)}footer a:hover{color:var(--cyan)}
   #gizlilik-panel{padding:24px}
   .kvkk .body{padding-left:4px}
 }
+@media (max-width:480px){
+  .brand{gap:8px;font-size:.9375rem;white-space:nowrap}
+  .logo{height:36px}
+  .bar-end{gap:6px}
+  .lang-btn span{display:none}
+  .lang-btn{padding:0;width:44px;justify-content:center}
+  .menu-btn{padding:0 14px}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
@@ -199,26 +226,40 @@ footer a{color:var(--muted)}footer a:hover{color:var(--cyan)}
 </style>
 </head>
 <body>
-<a class="skip" href="#icerik">İçeriğe geç</a>
+<a class="skip" href="#icerik" data-i="k0">İçeriğe geç</a>
 
 <header>
   <div class="wrap bar">
-    <a class="brand" href="#top" aria-label="DS Medikal Yazılım, sayfa başı">
+    <a class="brand" href="#top" aria-label="DS Medikal Yazılım, sayfa başı" data-ta="aria-label:a1">
       <img class="logo" src="logo-mark.png" width="43" height="40" alt="">
       <span>DS Medikal Yazılım</span>
     </a>
-    <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menü</button>
-    <nav aria-label="Ana menü">
+    <nav aria-label="Ana menü" data-ta="aria-label:a2">
       <ul id="menu">
         <li><a href="#bewall-pectus-designer">BEWall Pectus Designer</a></li>
         <li><a href="#bewall-app">BEWall App</a></li>
         <li><a href="#ds-medi-stat">DS Medi Stat</a></li>
         <li><a href="#ds-medi-data">DS Medi Data</a></li>
         <li><a href="#virtual-sound">Virtual Sound</a></li>
-        <li><a href="#ozel-yazilim">Özel yazılım</a></li>
-        <li><a class="btn btn-ghost" href="#iletisim">İletişim</a></li>
+        <li><a href="#ozel-yazilim" data-i="k2">Özel yazılım</a></li>
+        <li><a class="btn btn-ghost" href="#iletisim" data-i="k3">İletişim</a></li>
       </ul>
     </nav>
+    <div class="bar-end">
+      <div class="lang">
+        <button type="button" class="lang-btn" id="lang-btn" aria-expanded="false" aria-controls="lang-menu" aria-label="Dil seçimi" data-ta="aria-label:a16">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 4 5.7 4 9s-1.4 6.3-4 9c-2.6-2.7-4-5.7-4-9s1.4-6.3 4-9z"/></svg>
+          <span id="lang-cur">TR</span>
+        </button>
+        <ul id="lang-menu" hidden>
+          <li><button type="button" lang="tr" data-lang="tr">Türkçe</button></li>
+          <li><button type="button" lang="en" data-lang="en">English</button></li>
+          <li><button type="button" lang="de" data-lang="de">Deutsch</button></li>
+          <li><button type="button" lang="ar" data-lang="ar" dir="rtl">العربية</button></li>
+        </ul>
+      </div>
+      <button class="menu-btn" aria-expanded="false" aria-controls="menu" data-i="k1">Menü</button>
+    </div>
   </div>
 </header>
 
@@ -226,17 +267,17 @@ footer a{color:var(--muted)}footer a:hover{color:var(--cyan)}
 <div class="hero-bg" id="top">
   <div class="wrap hero">
     <div>
-      <p class="status mono"><i></i>Tıbbi yazılım · İstanbul</p>
-      <h1>Akıllı yazılımlarla sağlıkta <span class="glow">güvenilirlik</span></h1>
-      <p class="lead">Ameliyat öncesi değerlendirmeden hasta bilgilendirmeye, medikal istatistikten hastane verisine: klinik süreçler için dört yazılım.</p>
+      <p class="status mono" data-i="k4"><i></i>Tıbbi yazılım · İstanbul</p>
+      <h1 data-i="k5">Akıllı yazılımlarla sağlıkta <span class="glow">güvenilirlik</span></h1>
+      <p class="lead" data-i="k6">Ameliyat öncesi değerlendirmeden hasta bilgilendirmeye, medikal istatistikten hastane verisine: klinik süreçler için dört yazılım.</p>
       <div class="actions">
-        <a class="btn btn-primary" href="#urunler">Yazılımları keşfet →</a>
-        <a class="btn btn-ghost" href="#iletisim">İletişime geç</a>
+        <a class="btn btn-primary" href="#urunler" data-i="k7">Yazılımları keşfet →</a>
+        <a class="btn btn-ghost" href="#iletisim" data-i="k8">İletişime geç</a>
       </div>
     </div>
     <div class="hero-shot">
       <div class="tilt">
-        <img src="dsmedstat-grafik.png" width="1600" height="900" alt="DSMedStat ekranı: risk grubuna göre Kaplan-Meier sağkalım eğrisi" fetchpriority="high">
+        <img src="dsmedstat-grafik.png" width="1600" height="900" alt="DSMedStat ekranı: risk grubuna göre Kaplan-Meier sağkalım eğrisi" data-ta="alt:a3" fetchpriority="high">
         <div class="scan" aria-hidden="true"></div>
       </div>
       <span class="chip c1" aria-hidden="true">KAPLAN-MEIER · COX · ROC</span>
@@ -246,8 +287,8 @@ footer a{color:var(--muted)}footer a:hover{color:var(--cyan)}
 
   <div class="ticker mono" aria-hidden="true">
     <div class="ticker-track">
-      <span>DICOM ölçüm</span><span>ERAS zaman çizelgesi</span><span>Kaplan-Meier</span><span>Cox regresyon</span><span>ROC analizi</span><span>Word / PDF çıktı</span><span>TR / EN arayüz</span><span>Hastane veri toplama</span><span>Ses yönlendirme</span><span>Özel yazılım</span><span>KVKK</span>
-      <span>DICOM ölçüm</span><span>ERAS zaman çizelgesi</span><span>Kaplan-Meier</span><span>Cox regresyon</span><span>ROC analizi</span><span>Word / PDF çıktı</span><span>TR / EN arayüz</span><span>Hastane veri toplama</span><span>Ses yönlendirme</span><span>Özel yazılım</span><span>KVKK</span>
+      <span>DICOM ölçüm</span><span>ERAS zaman çizelgesi</span><span>Kaplan-Meier</span><span>Cox regresyon</span><span>ROC analizi</span><span data-i="k9">Word / PDF çıktı</span><span data-i="k10">TR / EN arayüz</span><span data-i="k11">Hastane veri toplama</span><span data-i="k12">Ses yönlendirme</span><span data-i="k2">Özel yazılım</span><span data-i="k13">KVKK</span>
+      <span>DICOM ölçüm</span><span>ERAS zaman çizelgesi</span><span>Kaplan-Meier</span><span>Cox regresyon</span><span>ROC analizi</span><span data-i="k9">Word / PDF çıktı</span><span data-i="k10">TR / EN arayüz</span><span data-i="k11">Hastane veri toplama</span><span data-i="k12">Ses yönlendirme</span><span data-i="k2">Özel yazılım</span><span data-i="k13">KVKK</span>
     </div>
   </div>
 </div>
@@ -255,51 +296,51 @@ footer a{color:var(--muted)}footer a:hover{color:var(--cyan)}
 <section id="urunler" aria-labelledby="urunler-baslik">
   <div class="wrap">
     <div class="section-head">
-      <span class="mono"><b>01</b> / Yazılımlar</span>
-      <h2 id="urunler-baslik">Dört yazılım, bir klinik çalışma akışı</h2>
-      <p>Ameliyat öncesi değerlendirmeden hasta bilgilendirmeye, istatistikten hastane verisine kadar klinik ekibin ve hastanın ihtiyaç duyduğu araçlar.</p>
+      <span class="mono" data-i="k14"><b>01</b> / Yazılımlar</span>
+      <h2 id="urunler-baslik" data-i="k15">Dört yazılım, bir klinik çalışma akışı</h2>
+      <p data-i="k16">Ameliyat öncesi değerlendirmeden hasta bilgilendirmeye, istatistikten hastane verisine kadar klinik ekibin ve hastanın ihtiyaç duyduğu araçlar.</p>
     </div>
 
     <div class="bento">
       <article class="card product" id="bewall-pectus-designer">
         <div class="copy">
-          <span class="mono"><b>01</b> / macOS masaüstü</span>
+          <span class="mono" data-i="k17"><b>01</b> / macOS masaüstü</span>
           <h3>BEWall Pectus Designer</h3>
-          <p>Ameliyat öncesi (preoperatif) hasta değerlendirme ve ölçüm programı. DICOM kesitlerini açın; enine çap, minimum AP çizgisi, sternum açısı ve deformite alanı gibi ölçümleri adım adım yapın.</p>
-          <a class="more" href="#iletisim">Bilgi ve demo isteyin →</a>
+          <p data-i="k18">Ameliyat öncesi (preoperatif) hasta değerlendirme ve ölçüm programı. DICOM kesitlerini açın; enine çap, minimum AP çizgisi, sternum açısı ve deformite alanı gibi ölçümleri adım adım yapın.</p>
+          <a class="more" href="#iletisim" data-i="k19">Bilgi ve demo isteyin →</a>
         </div>
-        <div class="shot framed"><img src="bewall-ai.png" width="1400" height="991" loading="lazy" alt="BEWall masaüstü uygulaması: DICOM kesiti üzerinde ölçüm araçları ve adım adım ölçüm listesi"></div>
+        <div class="shot framed"><img src="bewall-ai.png" width="1400" height="991" loading="lazy" alt="BEWall masaüstü uygulaması: DICOM kesiti üzerinde ölçüm araçları ve adım adım ölçüm listesi" data-ta="alt:a4"></div>
       </article>
 
       <article class="card product" id="bewall-app">
         <div class="copy">
-          <span class="mono"><b>02</b> / Mobil uygulama</span>
+          <span class="mono" data-i="k20"><b>02</b> / Mobil uygulama</span>
           <h3>BEWall App</h3>
-          <p>Pektus hastaları için bilgilendirme programı. Hastalığın türleri (ekskavatum ve karinatum), tedavi seçenekleri, ameliyat öncesi ve sonrası süreç ve sık sorulan sorular açık, sade bir dille anlatılır.</p>
-          <p>Ameliyat öncesi ERAS zaman çizelgesi, hazırlık kontrol listesi, solunum ve postür egzersizleri ve rozetlerle süreç adım adım takip edilir.</p>
-          <p class="note" style="margin-top:14px">// yalnızca bilgilendirme amaçlıdır</p>
-          <a class="more" href="#iletisim">Bilgi isteyin →</a>
+          <p data-i="k21">Pektus hastaları için bilgilendirme programı. Hastalığın türleri (ekskavatum ve karinatum), tedavi seçenekleri, ameliyat öncesi ve sonrası süreç ve sık sorulan sorular açık, sade bir dille anlatılır.</p>
+          <p data-i="k22">Ameliyat öncesi ERAS zaman çizelgesi, hazırlık kontrol listesi, solunum ve postür egzersizleri ve rozetlerle süreç adım adım takip edilir.</p>
+          <p class="note" style="margin-top:14px" data-i="k23">// yalnızca bilgilendirme amaçlıdır</p>
+          <a class="more" href="#iletisim" data-i="k24">Bilgi isteyin →</a>
         </div>
         <div class="shot phones">
-          <img src="bewall-app-eras.png" width="700" height="1522" loading="lazy" alt="BEWall App ERAS ekranı: ameliyat öncesi zaman çizelgesi ve egzersiz bağlantıları">
-          <img src="bewall-app-sss.png" width="700" height="1522" loading="lazy" alt="BEWall App Sıkça Sorulan Sorular ekranı">
+          <img src="bewall-app-eras.png" width="700" height="1522" loading="lazy" alt="BEWall App ERAS ekranı: ameliyat öncesi zaman çizelgesi ve egzersiz bağlantıları" data-ta="alt:a5">
+          <img src="bewall-app-sss.png" width="700" height="1522" loading="lazy" alt="BEWall App Sıkça Sorulan Sorular ekranı" data-ta="alt:a6">
         </div>
       </article>
 
       <article class="card product" id="ds-medi-stat">
         <div class="copy">
-          <span class="mono"><b>03</b> / macOS masaüstü</span>
+          <span class="mono" data-i="k25"><b>03</b> / macOS masaüstü</span>
           <h3>DS Medi Stat</h3>
-          <p>Hızlı medikal istatistik programı. Excel, CSV veya SPSS verinizi yükleyin; değişken türlerini kontrol edin, tanımlayıcı tablolar, Kaplan-Meier, Cox ve lojistik regresyon ile ROC analizlerini yapın. Tablolar ve açıklama metinleri hazır gelir, bulguları Word veya PDF olarak alırsınız.</p>
-          <p>Türkçe ve İngilizce arayüz, proje kaydetme, alt grup ve güç analizi ile p düzeltmesi de içinde.</p>
-          <a class="more" href="#iletisim">Bilgi isteyin →</a>
+          <p data-i="k26">Hızlı medikal istatistik programı. Excel, CSV veya SPSS verinizi yükleyin; değişken türlerini kontrol edin, tanımlayıcı tablolar, Kaplan-Meier, Cox ve lojistik regresyon ile ROC analizlerini yapın. Tablolar ve açıklama metinleri hazır gelir, bulguları Word veya PDF olarak alırsınız.</p>
+          <p data-i="k27">Türkçe ve İngilizce arayüz, proje kaydetme, alt grup ve güç analizi ile p düzeltmesi de içinde.</p>
+          <a class="more" href="#iletisim" data-i="k24">Bilgi isteyin →</a>
         </div>
         <div class="gallery">
-          <div class="tabs" role="group" aria-label="DS Medi Stat ekranları">
-            <button type="button" aria-pressed="true" data-src="dsmedstat-sagkalim.png" data-alt="DSMedStat sağkalım analizi: Kaplan-Meier özeti, risk altındaki hasta sayısı ve tek değişkenli analiz tablosu">Sağkalım</button>
-            <button type="button" aria-pressed="false" data-src="dsmedstat-grafik.png" data-alt="DSMedStat grafik sekmesi: risk grubuna göre Kaplan-Meier eğrisi ve risk tablosu">Grafik</button>
-            <button type="button" aria-pressed="false" data-src="dsmedstat-roc.png" data-alt="DSMedStat ROC analizi: AUC, duyarlılık, özgüllük ve kesim değeri seçimi">ROC</button>
-            <button type="button" aria-pressed="false" data-src="dsmedstat-degiskenler.png" data-alt="DSMedStat değişkenler sekmesi: değişken türü, ölçüm düzeyi ve değer etiketleri">Değişkenler</button>
+          <div class="tabs" role="group" aria-label="DS Medi Stat ekranları" data-ta="aria-label:a7">
+            <button type="button" aria-pressed="true" data-src="dsmedstat-sagkalim.png" data-alt="DSMedStat sağkalım analizi: Kaplan-Meier özeti, risk altındaki hasta sayısı ve tek değişkenli analiz tablosu" data-ta="data-alt:a8" data-i="k28">Sağkalım</button>
+            <button type="button" aria-pressed="false" data-src="dsmedstat-grafik.png" data-alt="DSMedStat grafik sekmesi: risk grubuna göre Kaplan-Meier eğrisi ve risk tablosu" data-ta="data-alt:a9" data-i="k29">Grafik</button>
+            <button type="button" aria-pressed="false" data-src="dsmedstat-roc.png" data-alt="DSMedStat ROC analizi: AUC, duyarlılık, özgüllük ve kesim değeri seçimi" data-ta="data-alt:a10">ROC</button>
+            <button type="button" aria-pressed="false" data-src="dsmedstat-degiskenler.png" data-alt="DSMedStat değişkenler sekmesi: değişken türü, ölçüm düzeyi ve değer etiketleri" data-ta="data-alt:a11" data-i="k30">Değişkenler</button>
           </div>
           <div class="shot framed"><img src="dsmedstat-sagkalim.png" width="1600" height="900" loading="lazy" alt="DSMedStat sağkalım analizi: Kaplan-Meier özeti, risk altındaki hasta sayısı ve tek değişkenli analiz tablosu"></div>
         </div>
@@ -307,10 +348,10 @@ footer a{color:var(--muted)}footer a:hover{color:var(--cyan)}
 
       <article class="card product" id="ds-medi-data">
         <div class="copy">
-          <span class="mono"><b>04</b> / Hastane yazılımı</span>
+          <span class="mono" data-i="k31"><b>04</b> / Hastane yazılımı</span>
           <h3>DS Medi Data</h3>
-          <p>Hastane veri işleme ve toplama programı. Klinik araştırma ve hasta verisini tek yerde toplar ve düzenler.</p>
-          <a class="more" href="#iletisim">Bilgi isteyin →</a>
+          <p data-i="k32">Hastane veri işleme ve toplama programı. Klinik araştırma ve hasta verisini tek yerde toplar ve düzenler.</p>
+          <a class="more" href="#iletisim" data-i="k24">Bilgi isteyin →</a>
         </div>
       </article>
     </div>
@@ -320,23 +361,23 @@ footer a{color:var(--muted)}footer a:hover{color:var(--cyan)}
 <section id="medikal-disi" aria-labelledby="disi-baslik" style="padding-top:0">
   <div class="wrap">
     <div class="section-head">
-      <span class="mono"><b>02</b> / Medikal dışı</span>
-      <h2 id="disi-baslik">Sağlığın dışında da yazılım geliştiriyoruz</h2>
-      <p>Kendi ürünümüz Virtual Sound ve kişilere özel yazılım geliştirme hizmeti.</p>
+      <span class="mono" data-i="k33"><b>02</b> / Medikal dışı</span>
+      <h2 id="disi-baslik" data-i="k34">Sağlığın dışında da yazılım geliştiriyoruz</h2>
+      <p data-i="k35">Kendi ürünümüz Virtual Sound ve kişilere özel yazılım geliştirme hizmeti.</p>
     </div>
     <div class="bento">
       <article class="card product" id="virtual-sound">
         <div class="copy">
-          <span class="mono"><b>05</b> / macOS masaüstü</span>
+          <span class="mono" data-i="k36"><b>05</b> / macOS masaüstü</span>
           <h3>Virtual Sound</h3>
-          <p>Mac için sanal ses aygıtı ve karıştırıcı. Sistem sesini, mikrofonu ve sanal gitarı tek bir sanal çıkışta birleştirir; her kaynağın seviyesini ayrı ayarlar, kulaklık veya hoparlörden izlersiniz.</p>
-          <p>Kayıt sekmesi kamera görüntüsünü ve karışık sesi tek seferde kaydeder (MP4, MP3 ses dosyası da otomatik oluşur). Gitar sekmesinde gam, mod ve akor gösterimi ile akort aleti bulunur.</p>
-          <a class="more" href="#iletisim">Bilgi isteyin →</a>
+          <p data-i="k37">Mac için sanal ses aygıtı ve karıştırıcı. Sistem sesini, mikrofonu ve sanal gitarı tek bir sanal çıkışta birleştirir; her kaynağın seviyesini ayrı ayarlar, kulaklık veya hoparlörden izlersiniz.</p>
+          <p data-i="k38">Kayıt sekmesi kamera görüntüsünü ve karışık sesi tek seferde kaydeder (MP4, MP3 ses dosyası da otomatik oluşur). Gitar sekmesinde gam, mod ve akor gösterimi ile akort aleti bulunur.</p>
+          <a class="more" href="#iletisim" data-i="k24">Bilgi isteyin →</a>
         </div>
         <div class="gallery">
-          <div class="tabs" role="group" aria-label="Virtual Sound ekranları">
-            <button type="button" aria-pressed="true" data-src="virtual-sound-routing.png" data-alt="Virtual Sound yönlendirme ekranı: üç ses kaynağı, sanal çıkış ve monitör">Yönlendirme</button>
-            <button type="button" aria-pressed="false" data-src="virtual-sound-gitar.png" data-alt="Virtual Sound gitar sekmesi: gam ve modları gösteren akor tahtası">Gitar</button>
+          <div class="tabs" role="group" aria-label="Virtual Sound ekranları" data-ta="aria-label:a12">
+            <button type="button" aria-pressed="true" data-src="virtual-sound-routing.png" data-alt="Virtual Sound yönlendirme ekranı: üç ses kaynağı, sanal çıkış ve monitör" data-ta="data-alt:a13" data-i="k39">Yönlendirme</button>
+            <button type="button" aria-pressed="false" data-src="virtual-sound-gitar.png" data-alt="Virtual Sound gitar sekmesi: gam ve modları gösteren akor tahtası" data-ta="data-alt:a14" data-i="k40">Gitar</button>
           </div>
           <div class="shot"><img class="vs-shot" src="virtual-sound-routing.png" width="1200" height="1003" loading="lazy" alt="Virtual Sound yönlendirme ekranı: üç ses kaynağı, sanal çıkış ve monitör"></div>
         </div>
@@ -344,10 +385,10 @@ footer a{color:var(--muted)}footer a:hover{color:var(--cyan)}
 
       <article class="card product" id="ozel-yazilim">
         <div class="copy">
-          <span class="mono"><b>06</b> / Hizmet</span>
-          <h3>Kişilere özel yazılım geliştirme</h3>
-          <p>Medikal olmayan işler için ihtiyaca özel yazılım geliştiriyoruz. Aklınızdaki uygulamayı ya da aracı e-posta ile kısaca anlatın, size dönelim.</p>
-          <a class="btn btn-primary" style="margin-top:24px" href="mailto:dsmedikalyazilim@gmail.com?subject=%C3%96zel%20yaz%C4%B1l%C4%B1m%20talebi">Fikrinizi yazın →</a>
+          <span class="mono" data-i="k41"><b>06</b> / Hizmet</span>
+          <h3 data-i="k42">Kişilere özel yazılım geliştirme</h3>
+          <p data-i="k43">Medikal olmayan işler için ihtiyaca özel yazılım geliştiriyoruz. Aklınızdaki uygulamayı ya da aracı e-posta ile kısaca anlatın, size dönelim.</p>
+          <a class="btn btn-primary" style="margin-top:24px" href="mailto:dsmedikalyazilim@gmail.com?subject=%C3%96zel%20yaz%C4%B1l%C4%B1m%20talebi" data-i="k44">Fikrinizi yazın →</a>
         </div>
       </article>
     </div>
@@ -357,21 +398,21 @@ footer a{color:var(--muted)}footer a:hover{color:var(--cyan)}
 <section aria-labelledby="yaklasim-baslik" style="padding-top:0">
   <div class="wrap">
     <div class="section-head">
-      <span class="mono"><b>03</b> / Yaklaşım</span>
-      <h2 id="yaklasim-baslik">Akademik hassasiyetle geliştirilir</h2>
+      <span class="mono" data-i="k45"><b>03</b> / Yaklaşım</span>
+      <h2 id="yaklasim-baslik" data-i="k46">Akademik hassasiyetle geliştirilir</h2>
     </div>
     <div class="points">
       <div class="card">
-        <span class="mono">Klinik analiz</span>
-        <h3>Klinik araştırma ve hasta verisi için</h3>
-        <p>Ölçüm, istatistik ve veri toplama araçları klinik araştırmanın ve hasta bakımının gerçek ihtiyaçlarına göre tasarlanır.</p>
+        <span class="mono" data-i="k47">Klinik analiz</span>
+        <h3 data-i="k48">Klinik araştırma ve hasta verisi için</h3>
+        <p data-i="k49">Ölçüm, istatistik ve veri toplama araçları klinik araştırmanın ve hasta bakımının gerçek ihtiyaçlarına göre tasarlanır.</p>
       </div>
       <div class="card privacy-card">
         <button class="privacy-trigger" id="gizlilik-btn" aria-expanded="false" aria-controls="gizlilik-panel">
-          <span class="mono">Veri gizliliği</span>
-          <h3>Kişisel veriler KVKK çerçevesinde ele alınır</h3>
-          <p>Hangi veriler işlenir, neden, ne kadar süre saklanır ve haklarınız nelerdir; hepsi ayrıntısıyla.</p>
-          <span class="open-cue">Gizlilik ve KVKK ayrıntılarını aç</span>
+          <span class="mono" data-i="k50">Veri gizliliği</span>
+          <h3 data-i="k51">Kişisel veriler KVKK çerçevesinde ele alınır</h3>
+          <p data-i="k52">Hangi veriler işlenir, neden, ne kadar süre saklanır ve haklarınız nelerdir; hepsi ayrıntısıyla.</p>
+          <span class="open-cue" data-i="k53">Gizlilik ve KVKK ayrıntılarını aç</span>
         </button>
       </div>
     </div>
@@ -379,13 +420,14 @@ footer a{color:var(--muted)}footer a:hover{color:var(--cyan)}
     <div id="gizlilik-panel" class="kvkk" hidden>
       <div class="panel-top">
         <div>
-          <span class="mono"><b>KVKK</b> / Aydınlatma metni</span>
-          <h3 style="margin-top:12px">Veri gizliliği ve kişisel verilerin korunması</h3>
-          <p>Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun (KVKK) 10. maddesi kapsamında bilgilendirme amacıyla hazırlanmıştır. Her ürünün işlediği veriler farklıdır; ürüne özgü ayrıntılar ilgili ürünün gizlilik politikasında yer alır.</p>
+          <span class="mono" data-i="k54"><b>KVKK</b> / Aydınlatma metni</span>
+          <h3 style="margin-top:12px" data-i="k55">Veri gizliliği ve kişisel verilerin korunması</h3>
+          <p data-i="k56">Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun (KVKK) 10. maddesi kapsamında bilgilendirme amacıyla hazırlanmıştır. Her ürünün işlediği veriler farklıdır; ürüne özgü ayrıntılar ilgili ürünün gizlilik politikasında yer alır.</p>
+          <p id="kvkk-note" class="knote" data-i="knote" hidden></p>
         </div>
         <div class="toolbar">
-          <button type="button" id="kvkk-open">Tümünü aç</button>
-          <button type="button" id="kvkk-close">Tümünü kapat</button>
+          <button type="button" id="kvkk-open" data-i="k57">Tümünü aç</button>
+          <button type="button" id="kvkk-close" data-i="k58">Tümünü kapat</button>
         </div>
       </div>
 
@@ -520,14 +562,14 @@ footer a{color:var(--muted)}footer a:hover{color:var(--cyan)}
   <div class="wrap">
     <div class="card contact">
       <div>
-        <span class="mono"><b>03</b> / İletişim</span>
-        <h2 id="iletisim-baslik" style="margin-top:16px">Bir demo için yazın</h2>
-        <p style="color:var(--muted);margin-top:16px;max-width:44ch">Demo, bilgi veya iş birliği için bize e-posta gönderin.</p>
+        <span class="mono" data-i="k59"><b>04</b> / İletişim</span>
+        <h2 id="iletisim-baslik" style="margin-top:16px" data-i="k60">Bir demo için yazın</h2>
+        <p style="color:var(--muted);margin-top:16px;max-width:44ch" data-i="k61">Demo, bilgi veya iş birliği için bize e-posta gönderin.</p>
       </div>
       <div class="contact-card">
         <dl>
-          <dt class="mono">E-posta</dt><dd><a href="mailto:dsmedikalyazilim@gmail.com">dsmedikalyazilim@gmail.com</a></dd>
-          <dt class="mono">Adres</dt><dd>Sağlık Teknoloji Geliştirme Bölgesi, İstanbul, Türkiye</dd>
+          <dt class="mono" data-i="k62">E-posta</dt><dd><a href="mailto:dsmedikalyazilim@gmail.com">dsmedikalyazilim@gmail.com</a></dd>
+          <dt class="mono" data-i="k63">Adres</dt><dd data-i="k64">Sağlık Teknoloji Geliştirme Bölgesi, İstanbul, Türkiye</dd>
         </dl>
       </div>
     </div>
@@ -537,12 +579,9 @@ footer a{color:var(--muted)}footer a:hover{color:var(--cyan)}
 
 <footer>
   <div class="wrap">
-    <p>© 2026 DS Medikal Yazılım. Tüm hakları saklıdır.</p>
-    <ul aria-label="Gizlilik">
-      <li><a href="#gizlilik" id="footer-kvkk">Gizlilik ve KVKK</a></li>
-      <li><a href="/airkumanda-gizlilik">AirKumanda gizlilik politikası</a></li>
-      <li><a href="https://www.dsmedikalyazilim.com/bewall-pectus-gizlilik">BeWall Pektus Rehberi gizlilik politikası</a></li>
-      <li><a href="https://www.dsmedikalyazilim.com/ds-thorax-eras-gizlilik">DS Thorax ERAS gizlilik politikası</a></li>
+    <p data-i="k65">© 2026 DS Medikal Yazılım. Tüm hakları saklıdır.</p>
+    <ul aria-label="Gizlilik" data-ta="aria-label:a15">
+      <li><a href="/airkumanda-gizlilik" data-i="k67">AirKumanda gizlilik politikası</a></li>
     </ul>
   </div>
 </footer>
@@ -564,7 +603,6 @@ function setPrivacy(open,scroll){
 pbtn.addEventListener('click',()=>setPrivacy(panel.hidden,false));
 function fromHash(){if(location.hash==='#gizlilik'||location.hash==='#gizlilik-panel')setPrivacy(true,true)}
 addEventListener('hashchange',fromHash);fromHash();addEventListener('load',fromHash);
-document.getElementById('footer-kvkk').addEventListener('click',()=>setTimeout(()=>setPrivacy(true,true),0));
 const all=()=>panel.querySelectorAll('details');
 document.getElementById('kvkk-open').addEventListener('click',()=>all().forEach(d=>d.open=true));
 document.getElementById('kvkk-close').addEventListener('click',()=>all().forEach(d=>d.open=false));
@@ -581,6 +619,49 @@ document.querySelectorAll('.gallery').forEach(g=>{
     img.src=b.dataset.src;img.alt=b.dataset.alt;
   }));
 });
+const I18N={"t": {"en": {"k0": "Skip to content", "k1": "Menu", "k2": "Custom software", "k3": "Contact", "k4": "<i></i>Medical software · Istanbul", "k5": "<span class=\"glow\">Reliability</span> in healthcare through smart software", "k6": "From pre-operative assessment to patient education, from medical statistics to hospital data: four software products for clinical workflows.", "k7": "Explore the software →", "k8": "Get in touch", "k9": "Word / PDF export", "k10": "TR / EN interface", "k11": "Hospital data collection", "k12": "Audio routing", "k14": "<b>01</b> / Software", "k15": "Four software products, one clinical workflow", "k16": "From pre-operative assessment to patient education, from statistics to hospital data: the tools clinical teams and patients need.", "k17": "<b>01</b> / macOS desktop", "k18": "Pre-operative patient assessment and measurement software. Open DICOM slices and take measurements step by step, such as transverse diameter, minimum AP line, sternal angle and deformity area.", "k19": "Request info and a demo →", "k20": "<b>02</b> / Mobile app", "k21": "An information program for pectus patients. The types of the condition (excavatum and carinatum), treatment options, the process before and after surgery and frequently asked questions are explained in clear, simple language.", "k22": "The process is followed step by step with a pre-operative ERAS timeline, a preparation checklist, breathing and posture exercises and badges.", "k23": "// for information purposes only", "k24": "Request info →", "k25": "<b>03</b> / macOS desktop", "k26": "Fast medical statistics software. Load your Excel, CSV or SPSS data, check variable types, and run descriptive tables, Kaplan-Meier, Cox and logistic regression, and ROC analyses. Tables and explanatory text come ready, and you export findings as Word or PDF.", "k27": "Turkish and English interface, project saving, subgroup and power analysis and p-value correction are included too.", "k28": "Survival", "k29": "Chart", "k30": "Variables", "k31": "<b>04</b> / Hospital software", "k32": "Hospital data processing and collection software. It gathers and organizes clinical research and patient data in one place.", "k33": "<b>02</b> / Non-medical", "k34": "We build software beyond healthcare too", "k35": "Our own product Virtual Sound, and custom software development for individuals.", "k36": "<b>05</b> / macOS desktop", "k37": "A virtual audio device and mixer for Mac. It combines system audio, microphone and a virtual guitar in a single virtual output; you set each source's level separately and monitor through headphones or speakers.", "k38": "The Recorder tab records the camera image and the mixed audio in one take (an MP3 audio file is also created automatically alongside MP4). The Guitar tab offers scale, mode and chord displays and a tuner.", "k39": "Routing", "k40": "Guitar", "k41": "<b>06</b> / Service", "k42": "Custom software development for individuals", "k43": "We build custom software for non-medical work. Briefly describe the app or tool you have in mind by email and we will get back to you.", "k44": "Tell us your idea →", "k45": "<b>03</b> / Approach", "k46": "Built with academic precision", "k47": "Clinical analysis", "k48": "For clinical research and patient data", "k49": "Measurement, statistics and data collection tools are designed around the real needs of clinical research and patient care.", "k50": "Data privacy", "k51": "Personal data is handled under the KVKK (Turkish data protection law)", "k52": "Which data is processed, why, how long it is kept and what your rights are, all in detail.", "k53": "Open privacy and KVKK details", "k54": "<b>KVKK</b> / Privacy notice", "k55": "Data privacy and protection of personal data", "k56": "This text is provided for information under Article 10 of Law No. 6698 on the Protection of Personal Data (KVKK). Each product processes different data; product-specific details are in that product's privacy policy.", "k57": "Expand all", "k58": "Collapse all", "k59": "<b>04</b> / Contact", "k60": "Write to us for a demo", "k61": "Email us for a demo, information or collaboration.", "k62": "Email", "k63": "Address", "k64": "Health Technology Development Zone, Istanbul, Türkiye", "k65": "© 2026 DS Medikal Yazılım. All rights reserved.", "k67": "AirKumanda privacy policy", "knote": "The detailed legal text below is published in Turkish, because the KVKK is Turkish law."}, "de": {"k0": "Zum Inhalt springen", "k1": "Menü", "k2": "Individualsoftware", "k3": "Kontakt", "k4": "<i></i>Medizinsoftware · Istanbul", "k5": "<span class=\"glow\">Verlässlichkeit</span> im Gesundheitswesen durch intelligente Software", "k6": "Von der präoperativen Beurteilung über die Patientenaufklärung bis zur medizinischen Statistik und den Krankenhausdaten: vier Softwarelösungen für klinische Abläufe.", "k7": "Software entdecken →", "k8": "Kontakt aufnehmen", "k9": "Word-/PDF-Export", "k10": "TR-/EN-Oberfläche", "k11": "Krankenhaus-Datenerfassung", "k12": "Audio-Routing", "k14": "<b>01</b> / Software", "k15": "Vier Softwarelösungen, ein klinischer Arbeitsablauf", "k16": "Von der präoperativen Beurteilung über die Patientenaufklärung bis zu Statistik und Krankenhausdaten: die Werkzeuge, die klinische Teams und Patienten brauchen.", "k17": "<b>01</b> / macOS-Desktop", "k18": "Software zur präoperativen Patientenbeurteilung und Vermessung. DICOM-Schnitte öffnen und Messungen wie Querdurchmesser, minimale AP-Linie, Sternumwinkel und Deformitätsfläche Schritt für Schritt durchführen.", "k19": "Infos und Demo anfragen →", "k20": "<b>02</b> / Mobile App", "k21": "Ein Aufklärungsprogramm für Pectus-Patienten. Die Formen der Erkrankung (Excavatum und Carinatum), Behandlungsmöglichkeiten, der Ablauf vor und nach der Operation sowie häufige Fragen werden klar und verständlich erklärt.", "k22": "Der Weg wird Schritt für Schritt begleitet: mit ERAS-Zeitplan vor der Operation, Checkliste zur Vorbereitung, Atem- und Haltungsübungen und Abzeichen.", "k23": "// dient nur der Information", "k24": "Infos anfragen →", "k25": "<b>03</b> / macOS-Desktop", "k26": "Schnelle Software für medizinische Statistik. Excel-, CSV- oder SPSS-Daten laden, Variablentypen prüfen, deskriptive Tabellen, Kaplan-Meier, Cox- und logistische Regression sowie ROC-Analysen durchführen. Tabellen und Erläuterungstexte entstehen automatisch, die Ergebnisse exportieren Sie als Word oder PDF.", "k27": "Türkische und englische Oberfläche, Projektspeicherung, Subgruppen- und Powerberechnung sowie p-Wert-Korrektur sind ebenfalls enthalten.", "k28": "Überleben", "k29": "Grafik", "k30": "Variablen", "k31": "<b>04</b> / Krankenhaussoftware", "k32": "Software zur Verarbeitung und Erfassung von Krankenhausdaten. Sammelt und ordnet klinische Forschungs- und Patientendaten an einem Ort.", "k33": "<b>02</b> / Nicht-medizinisch", "k34": "Wir entwickeln auch Software außerhalb des Gesundheitswesens", "k35": "Unser eigenes Produkt Virtual Sound und individuelle Softwareentwicklung für Privatpersonen.", "k36": "<b>05</b> / macOS-Desktop", "k37": "Virtuelles Audiogerät und Mixer für den Mac. Kombiniert Systemton, Mikrofon und virtuelle Gitarre in einem virtuellen Ausgang; jede Quelle wird einzeln geregelt und über Kopfhörer oder Lautsprecher abgehört.", "k38": "Der Reiter Aufnahme zeichnet Kamerabild und gemischten Ton in einem Durchgang auf (neben MP4 entsteht automatisch eine MP3-Audiodatei). Der Reiter Gitarre bietet Tonleiter-, Modus- und Akkorddarstellung sowie ein Stimmgerät.", "k39": "Routing", "k40": "Gitarre", "k41": "<b>06</b> / Dienstleistung", "k42": "Individuelle Softwareentwicklung für Privatpersonen", "k43": "Wir entwickeln individuelle Software für nicht-medizinische Aufgaben. Beschreiben Sie Ihre App oder Ihr Werkzeug kurz per E-Mail, wir melden uns bei Ihnen.", "k44": "Ihre Idee mitteilen →", "k45": "<b>03</b> / Ansatz", "k46": "Mit akademischer Genauigkeit entwickelt", "k47": "Klinische Analyse", "k48": "Für klinische Forschung und Patientendaten", "k49": "Mess-, Statistik- und Datenerfassungswerkzeuge werden an den tatsächlichen Anforderungen von klinischer Forschung und Patientenversorgung ausgerichtet.", "k50": "Datenschutz", "k51": "Personenbezogene Daten werden nach dem KVKK (türkisches Datenschutzgesetz) behandelt", "k52": "Welche Daten verarbeitet werden, warum, wie lange sie gespeichert werden und welche Rechte Sie haben, alles im Detail.", "k53": "Datenschutz- und KVKK-Details öffnen", "k54": "<b>KVKK</b> / Informationstext", "k55": "Datenschutz und Schutz personenbezogener Daten", "k56": "Dieser Text dient der Information gemäß Artikel 10 des türkischen Gesetzes Nr. 6698 zum Schutz personenbezogener Daten (KVKK). Jedes Produkt verarbeitet andere Daten; produktspezifische Angaben stehen in der jeweiligen Datenschutzerklärung.", "k57": "Alle öffnen", "k58": "Alle schließen", "k59": "<b>04</b> / Kontakt", "k60": "Schreiben Sie uns für eine Demo", "k61": "Schreiben Sie uns für Demo, Informationen oder Zusammenarbeit.", "k62": "E-Mail", "k63": "Adresse", "k64": "Gesundheitstechnologie-Entwicklungszone, Istanbul, Türkei", "k65": "© 2026 DS Medikal Yazılım. Alle Rechte vorbehalten.", "k67": "AirKumanda-Datenschutzerklärung", "knote": "Der ausführliche Rechtstext unten wird auf Türkisch veröffentlicht, da das KVKK türkisches Recht ist."}, "ar": {"k0": "انتقل إلى المحتوى", "k1": "القائمة", "k2": "برمجيات مخصصة", "k3": "اتصل بنا", "k4": "<i></i>برمجيات طبية · إسطنبول", "k5": "<span class=\"glow\">الموثوقية</span> في الرعاية الصحية عبر البرمجيات الذكية", "k6": "من التقييم قبل الجراحة إلى تثقيف المرضى، ومن الإحصاء الطبي إلى بيانات المستشفى: أربعة برامج للعمليات السريرية.", "k7": "← استكشف البرامج", "k8": "تواصل معنا", "k9": "تصدير Word / PDF", "k10": "واجهة TR / EN", "k11": "جمع بيانات المستشفى", "k12": "توجيه الصوت", "k14": "<b>01</b> / البرامج", "k15": "أربعة برامج، سير عمل سريري واحد", "k16": "من التقييم قبل الجراحة إلى تثقيف المرضى، ومن الإحصاء إلى بيانات المستشفى: الأدوات التي يحتاجها الفريق السريري والمريض.", "k17": "<b>01</b> / سطح مكتب macOS", "k18": "برنامج لتقييم المريض وقياساته قبل الجراحة. افتح مقاطع DICOM وأجرِ القياسات خطوة بخطوة، مثل القطر المستعرض وأقل خط أمامي خلفي وزاوية القص ومساحة التشوه.", "k19": "← اطلب معلومات وعرضًا تجريبيًا", "k20": "<b>02</b> / تطبيق جوال", "k21": "برنامج توعوي لمرضى تشوهات القفص الصدري. تُشرح أنواع الحالة (الصدر القمعي والصدر الحدبي) وخيارات العلاج والمراحل قبل الجراحة وبعدها والأسئلة الشائعة بلغة واضحة وبسيطة.", "k22": "تتم متابعة المراحل خطوة بخطوة عبر جدول ERAS قبل الجراحة وقائمة تحقق للتحضير وتمارين للتنفس والقوام وشارات تحفيزية.", "k23": "// لأغراض المعلومات فقط", "k24": "← اطلب معلومات", "k25": "<b>03</b> / سطح مكتب macOS", "k26": "برنامج سريع للإحصاء الطبي. حمّل بياناتك من Excel أو CSV أو SPSS، وراجع أنواع المتغيرات، ثم أجرِ الجداول الوصفية وتحليل كابلان-ماير وانحدار كوكس واللوجستي وتحليل ROC. تأتي الجداول والنصوص التوضيحية جاهزة، وتصدّر النتائج بصيغة Word أو PDF.", "k27": "كما تتوفر واجهة بالتركية والإنجليزية وحفظ المشاريع وتحليل المجموعات الفرعية وتحليل القدرة الإحصائية وتصحيح قيمة p.", "k28": "البقاء", "k29": "الرسم", "k30": "المتغيرات", "k31": "<b>04</b> / برنامج للمستشفيات", "k32": "برنامج لمعالجة بيانات المستشفى وجمعها. يجمع بيانات البحث السريري وبيانات المرضى وينظمها في مكان واحد.", "k33": "<b>02</b> / خارج المجال الطبي", "k34": "نطوّر البرمجيات خارج المجال الصحي أيضًا", "k35": "منتجنا Virtual Sound وخدمة تطوير البرمجيات المخصصة للأفراد.", "k36": "<b>05</b> / سطح مكتب macOS", "k37": "جهاز صوتي افتراضي ومازج لنظام Mac. يدمج صوت النظام والميكروفون والغيتار الافتراضي في مخرج افتراضي واحد، وتضبط مستوى كل مصدر على حدة وتراقب عبر السماعات أو مكبرات الصوت.", "k38": "تسجّل علامة التبويب «التسجيل» صورة الكاميرا والصوت المدمج دفعة واحدة (يُنشأ ملف صوتي MP3 تلقائيًا إلى جانب MP4). وفي علامة «الغيتار» عرض للسلالم والأنماط والأوتار ومُنغِّم.", "k39": "التوجيه", "k40": "الغيتار", "k41": "<b>06</b> / خدمة", "k42": "تطوير برمجيات مخصصة للأفراد", "k43": "نطوّر برمجيات مخصصة للأعمال غير الطبية. صِف لنا بإيجاز التطبيق أو الأداة التي تفكر بها عبر البريد الإلكتروني وسنعاود الاتصال بك.", "k44": "← أخبرنا بفكرتك", "k45": "<b>03</b> / نهجنا", "k46": "تُطوَّر بدقة أكاديمية", "k47": "التحليل السريري", "k48": "للبحث السريري وبيانات المرضى", "k49": "تُصمَّم أدوات القياس والإحصاء وجمع البيانات وفق الاحتياجات الفعلية للبحث السريري ورعاية المرضى.", "k50": "خصوصية البيانات", "k51": "تُعالج البيانات الشخصية وفق قانون KVKK (قانون حماية البيانات التركي)", "k52": "ما البيانات التي تُعالج ولماذا ولكم من الوقت تُحفظ وما حقوقك، كل ذلك بالتفصيل.", "k53": "افتح تفاصيل الخصوصية وKVKK", "k54": "<b>KVKK</b> / نص الإفصاح", "k55": "خصوصية البيانات وحماية البيانات الشخصية", "k56": "أُعدّ هذا النص للإعلام وفق المادة 10 من القانون رقم 6698 لحماية البيانات الشخصية (KVKK). تختلف البيانات التي يعالجها كل منتج، وتوجد التفاصيل الخاصة بكل منتج في سياسة الخصوصية الخاصة به.", "k57": "فتح الكل", "k58": "إغلاق الكل", "k59": "<b>04</b> / اتصال", "k60": "راسلنا لطلب عرض تجريبي", "k61": "راسلنا عبر البريد الإلكتروني لطلب عرض تجريبي أو معلومات أو للتعاون.", "k62": "البريد الإلكتروني", "k63": "العنوان", "k64": "منطقة تطوير التكنولوجيا الصحية، إسطنبول، تركيا", "k65": "© 2026 DS Medikal Yazılım. جميع الحقوق محفوظة.", "k67": "سياسة خصوصية AirKumanda", "knote": "يُنشر النص القانوني المفصل أدناه باللغة التركية لأن KVKK قانون تركي."}}, "a": {"en": {"a1": "DS Medikal Yazılım, top of page", "a2": "Main menu", "a3": "DSMedStat screen: Kaplan-Meier survival curve by risk group", "a4": "BEWall desktop app: measurement tools and step-by-step measurement list on a DICOM slice", "a5": "BEWall App ERAS screen: pre-operative timeline and exercise links", "a6": "BEWall App frequently asked questions screen", "a7": "DS Medi Stat screens", "a8": "DSMedStat survival analysis: Kaplan-Meier summary, number at risk and univariate analysis table", "a9": "DSMedStat chart tab: Kaplan-Meier curve by risk group and risk table", "a10": "DSMedStat ROC analysis: AUC, sensitivity, specificity and cut-off selection", "a11": "DSMedStat variables tab: variable type, measurement level and value labels", "a12": "Virtual Sound screens", "a13": "Virtual Sound routing screen: three audio sources, virtual output and monitor", "a14": "Virtual Sound guitar tab: fretboard showing scales and modes", "a15": "Privacy", "a16": "Language", "title": "DS Medikal Yazılım — Smart software for clinical workflows", "desc": "DS Medikal Yazılım: BEWall Pectus Designer, BEWall App, DS Medi Stat and DS Medi Data for pre-operative assessment, patient education, medical statistics and hospital data collection."}, "de": {"a1": "DS Medikal Yazılım, Seitenanfang", "a2": "Hauptmenü", "a3": "DSMedStat-Bildschirm: Kaplan-Meier-Überlebenskurve nach Risikogruppe", "a4": "BEWall-Desktop-App: Messwerkzeuge und schrittweise Messliste auf einem DICOM-Schnitt", "a5": "BEWall App, ERAS-Ansicht: Zeitplan vor der Operation und Übungslinks", "a6": "BEWall App, Bildschirm mit häufigen Fragen", "a7": "DS-Medi-Stat-Ansichten", "a8": "DSMedStat-Überlebensanalyse: Kaplan-Meier-Übersicht, Anzahl unter Risiko und univariate Analysetabelle", "a9": "DSMedStat-Reiter Grafik: Kaplan-Meier-Kurve nach Risikogruppe und Risikotabelle", "a10": "DSMedStat-ROC-Analyse: AUC, Sensitivität, Spezifität und Cut-off-Auswahl", "a11": "DSMedStat-Reiter Variablen: Variablentyp, Messniveau und Wertelabels", "a12": "Virtual-Sound-Ansichten", "a13": "Virtual-Sound-Routing: drei Audioquellen, virtueller Ausgang und Monitor", "a14": "Virtual-Sound-Reiter Gitarre: Griffbrett mit Tonleitern und Modi", "a15": "Datenschutz", "a16": "Sprache", "title": "DS Medikal Yazılım — Intelligente Software für klinische Abläufe", "desc": "DS Medikal Yazılım: BEWall Pectus Designer, BEWall App, DS Medi Stat und DS Medi Data für präoperative Beurteilung, Patientenaufklärung, medizinische Statistik und Krankenhaus-Datenerfassung."}, "ar": {"a1": "DS Medikal Yazılım، أعلى الصفحة", "a2": "القائمة الرئيسية", "a3": "شاشة DSMedStat: منحنى كابلان-ماير للبقاء حسب مجموعة الخطر", "a4": "تطبيق BEWall لسطح المكتب: أدوات القياس وقائمة القياس خطوة بخطوة على مقطع DICOM", "a5": "شاشة ERAS في تطبيق BEWall: الجدول الزمني قبل الجراحة وروابط التمارين", "a6": "شاشة الأسئلة الشائعة في تطبيق BEWall", "a7": "شاشات DS Medi Stat", "a8": "تحليل البقاء في DSMedStat: ملخص كابلان-ماير وعدد المعرّضين للخطر وجدول التحليل أحادي المتغير", "a9": "تبويب الرسم في DSMedStat: منحنى كابلان-ماير حسب مجموعة الخطر وجدول المعرّضين", "a10": "تحليل ROC في DSMedStat: AUC والحساسية والنوعية واختيار قيمة القطع", "a11": "تبويب المتغيرات في DSMedStat: نوع المتغير ومستوى القياس وتسميات القيم", "a12": "شاشات Virtual Sound", "a13": "شاشة التوجيه في Virtual Sound: ثلاثة مصادر صوت ومخرج افتراضي ومراقب", "a14": "تبويب الغيتار في Virtual Sound: لوحة الأوتار تعرض السلالم والأنماط", "a15": "الخصوصية", "a16": "اللغة", "title": "DS Medikal Yazılım — برمجيات ذكية للعمليات السريرية", "desc": "DS Medikal Yazılım: BEWall Pectus Designer وBEWall App وDS Medi Stat وDS Medi Data للتقييم قبل الجراحة وتثقيف المرضى والإحصاء الطبي وجمع بيانات المستشفى."}}};
+(function(){
+  const LANGS={tr:'TR',en:'EN',de:'DE',ar:'AR'};
+  const btn=document.getElementById('lang-btn'),menu=document.getElementById('lang-menu');
+  const meta=document.querySelector('meta[name="description"]');
+  const orig={title:document.title,desc:meta&&meta.content};
+  function setLang(l,save){
+    if(!LANGS[l])l='tr';
+    const t=I18N.t[l]||{},a=I18N.a[l]||{};
+    document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';
+    document.querySelectorAll('[data-i]').forEach(el=>{
+      if(el._o===undefined)el._o=el.innerHTML;
+      el.innerHTML=(l!=='tr'&&t[el.dataset.i])||el._o;
+    });
+    document.querySelectorAll('[data-ta]').forEach(el=>{
+      el._oa=el._oa||{};
+      el.dataset.ta.split(' ').forEach(pair=>{
+        const [at,k]=pair.split(':');
+        if(el._oa[at]===undefined)el._oa[at]=el.getAttribute(at);
+        el.setAttribute(at,(l!=='tr'&&a[k])||el._oa[at]);
+      });
+    });
+    document.querySelectorAll('.gallery').forEach(g=>{
+      const on=g.querySelector('.tabs [aria-pressed="true"]'),img=g.querySelector('.shot img');
+      if(on&&img)img.alt=on.dataset.alt;
+    });
+    document.title=(l!=='tr'&&a.title)||orig.title;
+    if(meta)meta.content=(l!=='tr'&&a.desc)||orig.desc;
+    document.getElementById('kvkk-note').hidden=(l==='tr');
+    document.getElementById('lang-cur').textContent=LANGS[l];
+    menu.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',b.dataset.lang===l?'true':'false'));
+    if(save){try{localStorage.setItem('lang',l)}catch(e){}}
+  }
+  function open(v){menu.hidden=!v;btn.setAttribute('aria-expanded',v?'true':'false');}
+  btn.addEventListener('click',()=>open(menu.hidden));
+  menu.addEventListener('click',e=>{const b=e.target.closest('button[data-lang]');if(!b)return;setLang(b.dataset.lang,true);open(false);btn.focus();});
+  document.addEventListener('click',e=>{if(!menu.hidden&&!e.target.closest('.lang'))open(false);});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){open(false);btn.focus();}});
+  let start='tr';
+  try{start=localStorage.getItem('lang')||''}catch(e){}
+  if(!LANGS[start]){const n=(navigator.language||'tr').slice(0,2).toLowerCase();start=LANGS[n]?n:'tr';}
+  if(start!=='tr')setLang(start,false);else setLang('tr',false);
+})();
 </script>
 </body>
 </html>
