@@ -116,6 +116,15 @@ section{padding:104px 0}
 .subproj .sublabel{display:block;margin-bottom:14px;color:var(--orange)}
 .subproj .card{background:linear-gradient(180deg,rgba(14,30,48,.8),rgba(5,12,20,.85));border-color:var(--line)}
 .gallery .shot{margin-top:16px}
+/* product screenshots: small, slightly tilted, gently floating */
+.shot{perspective:1400px;max-width:92%;margin-inline:auto}
+.shot img{transform:rotateY(-8deg) rotateX(3deg);transform-origin:center;animation:drift3d 7s ease-in-out infinite;transition:transform .5s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.shot.phones img:nth-child(2){animation-delay:-3.5s}
+.shot:hover img{animation-play-state:paused;transform:none}
+[dir="rtl"] .shot img{transform:rotateY(8deg) rotateX(3deg);animation-name:drift3d-rtl}
+[dir="rtl"] .shot:hover img{transform:none}
+@keyframes drift3d{0%,100%{transform:rotateY(-8deg) rotateX(3deg) translateY(0)}50%{transform:rotateY(-5deg) rotateX(2deg) translateY(-9px)}}
+@keyframes drift3d-rtl{0%,100%{transform:rotateY(8deg) rotateX(3deg) translateY(0)}50%{transform:rotateY(5deg) rotateX(2deg) translateY(-9px)}}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
 .tabs button{min-height:44px;padding:0 18px;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;font:500 .9375rem var(--sans);cursor:pointer;transition:color .2s,border-color .2s,background .2s}
 .tabs button:hover{color:var(--text);border-color:var(--line-strong)}
